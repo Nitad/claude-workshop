@@ -1,5 +1,10 @@
 # Plan
 
+## Current status
+All steps complete (1–11 ✓). Next: stretch goals — see bottom of this file.
+
+---
+
 Practical implementation steps in order. Each step is a self-contained unit of work that can be committed independently.
 
 ---
@@ -37,7 +42,7 @@ Outcome: any developer can run the backend locally and connect the frontend to i
 
 ## Step 3 — Define types, state machine, and utilities ✓
 
-Specialist docs: `FRONTEND_ARCHITECT.md`, `WEBSOCKET_DOMAIN.md`
+Specialist docs: `WEBSOCKET_DOMAIN.md`
 
 Create `src/types.ts`:
 - `AppPhase` union type
@@ -69,7 +74,7 @@ Outcome: the full state machine and shared utilities exist, type-check, and pass
 
 ## Step 4 — WebSocket hook ✓
 
-Specialist docs: `WEBSOCKET_DOMAIN.md`, `FRONTEND_ARCHITECT.md`
+Specialist docs: `WEBSOCKET_DOMAIN.md`
 
 Create `src/useNotIRC.ts`:
 - Accepts `{ url, token, nick }` (passed in when user submits the form)
@@ -92,7 +97,7 @@ Outcome: WebSocket lifecycle wired to the reducer.
 
 ## Step 5 — Connection screen + App wire-up ✓
 
-Specialist docs: `UI_UX.md`, `FRONTEND_ARCHITECT.md`
+Specialist docs: `UI_UX.md`
 
 Create `src/components/ConnectionScreen.tsx`:
 - Form fields: Server URL (default `ws://localhost:8080/ws`), Token, Nickname
@@ -118,7 +123,7 @@ Outcome: user can fill in credentials and attempt to connect; App.tsx is wired f
 
 ## Step 6 — Message list ✓
 
-Specialist docs: `UI_UX.md`, `FRONTEND_ARCHITECT.md`
+Specialist docs: `UI_UX.md`
 
 Create `src/components/MessageList.tsx` and `MessageItem.tsx`:
 - Renders `state.messages` in order
@@ -159,7 +164,7 @@ Outcome: user can type and send messages with live byte counter.
 
 ## Step 8 — User list ✓
 
-Specialist docs: `UI_UX.md`, `FRONTEND_ARCHITECT.md`
+Specialist docs: `UI_UX.md`
 
 Create `src/components/UserList.tsx`:
 - Lists `state.users` alphabetically
@@ -176,7 +181,7 @@ Outcome: presence panel showing who is currently connected.
 
 ## Step 9 — Chat screen layout ✓
 
-Specialist docs: `UI_UX.md`, `FRONTEND_ARCHITECT.md`
+Specialist docs: `UI_UX.md`
 
 Create `src/components/ChatScreen.tsx`:
 - Compose `UserList` + `MessageList` + `MessageInput` into a two-column layout

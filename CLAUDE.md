@@ -4,22 +4,12 @@ Browser-based chat client for the notIRC WebSocket server, built during the Clau
 
 ## Docs
 
-Read these before writing or changing any code:
+See [`docs/ai/INDEX.md`](docs/ai/INDEX.md) for the full doc map — one line per doc, when to load it.
 
-- [`docs/ai/SPEC.md`](docs/ai/SPEC.md) — WebSocket protocol, UI states, data model, component tree, edge cases
-- [`docs/ai/PLAN.md`](docs/ai/PLAN.md) — implementation steps in order
-
-Consult these specialists when their domain is relevant:
-
-- [`docs/ai/WEBSOCKET_DOMAIN.md`](docs/ai/WEBSOCKET_DOMAIN.md) — connection lifecycle, protocol subtleties, error handling
-- [`docs/ai/UI_UX.md`](docs/ai/UI_UX.md) — layout, accessibility, user-visible error messages
-- [`docs/ai/QA_TESTER.md`](docs/ai/QA_TESTER.md) — what to test and how, manual smoke test checklist
-- [`docs/ai/REVIEWER.md`](docs/ai/REVIEWER.md) — code review checklist and quality gate criteria
-
-Use these when requirements or architecture need to change (not during normal implementation):
-
-- [`docs/ai/ANALYST.md`](docs/ai/ANALYST.md) — requirements discovery; clarifying questions, user flows, scope
-- [`docs/ai/ARCHITECT.md`](docs/ai/ARCHITECT.md) — technical planning; updates SPEC.md and PLAN.md when requirements change
+- Read `SPEC.md` when touching state logic, data model, or component structure.
+- Read `PROTOCOL.md` when touching the WebSocket hook, message parsing, or connection handling.
+- Read `PLAN.md` only to find the next incomplete step — stop reading once you find it.
+- Load other specialist docs only when their domain is directly relevant to the current task.
 
 ## Tech stack
 
