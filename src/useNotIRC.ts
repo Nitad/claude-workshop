@@ -1,6 +1,7 @@
 import { useReducer, useRef, useEffect } from 'react';
 import { appReducer, initialState } from './reducer';
 import type { Action } from './reducer';
+import { devSeed } from './devSeed';
 
 export function handleWsMessage(dispatch: (a: Action) => void, data: string): void {
   let msg: unknown;
@@ -91,7 +92,7 @@ export function createConnection(
 }
 
 export function useNotIRC() {
-  const [state, dispatch] = useReducer(appReducer, initialState);
+  const [state, dispatch] = useReducer(appReducer, import.meta.env.DEV ? devSeed : initialState);
   const connRef = useRef<ReturnType<typeof createConnection> | null>(null);
 
   useEffect(() => {
