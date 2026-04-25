@@ -174,7 +174,7 @@ Outcome: presence panel showing who is currently connected.
 
 ---
 
-## Step 9 — Chat screen layout
+## Step 9 — Chat screen layout ✓
 
 Specialist docs: `UI_UX.md`, `FRONTEND_ARCHITECT.md`
 
