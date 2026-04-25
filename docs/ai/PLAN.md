@@ -35,7 +35,7 @@ Outcome: any developer can run the backend locally and connect the frontend to i
 
 ---
 
-## Step 3 — Define types, state machine, and utilities
+## Step 3 — Define types, state machine, and utilities ✓
 
 Specialist docs: `FRONTEND_ARCHITECT.md`, `WEBSOCKET_DOMAIN.md`
 
