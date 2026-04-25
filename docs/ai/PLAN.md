@@ -67,7 +67,7 @@ Outcome: the full state machine and shared utilities exist, type-check, and pass
 
 ---
 
-## Step 4 — WebSocket hook
+## Step 4 — WebSocket hook ✓
 
 Specialist docs: `WEBSOCKET_DOMAIN.md`, `FRONTEND_ARCHITECT.md`
 
