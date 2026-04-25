@@ -17,7 +17,7 @@ function translateError(reason?: string): string {
 }
 
 export function ConnectionScreen({ phase, errorReason, initialUrl, initialToken, onConnect }: Props) {
-  const [url, setUrl] = useState(initialUrl || (import.meta.env.VITE_WS_URL as string) || '');
+  const [url, setUrl] = useState(initialUrl || (import.meta.env.VITE_WS_URL as string) || 'ws://localhost:8080/ws');
   const [token, setToken] = useState(initialToken || (import.meta.env.VITE_TOKEN as string) || '');
   const [nick, setNick] = useState('');
   const nickRef = useRef<HTMLInputElement>(null);
@@ -67,6 +67,7 @@ export function ConnectionScreen({ phase, errorReason, initialUrl, initialToken,
             disabled={isLoading}
             autoComplete="off"
             required
+            autoFocus
           />
         </div>
 

@@ -210,7 +210,7 @@ Outcome: users can recover from unexpected disconnects.
 
 ---
 
-## Step 11 — Polish and workshop hardening
+## Step 11 — Polish and workshop hardening ✓
 
 Specialist docs: `UI_UX.md`, `QA_TESTER.md`
 
