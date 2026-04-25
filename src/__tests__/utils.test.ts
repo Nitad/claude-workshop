@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { getByteLength, containsMention } from '../utils';
+import { getByteLength, containsMention, getNickColor } from '../utils';
 
 describe('getByteLength', () => {
   test('ASCII string', () => expect(getByteLength('hello')).toBe(5));
@@ -17,4 +17,23 @@ describe('containsMention', () => {
   test('mention at end of string', () => expect(containsMention('hi @alice', 'alice')).toBe(true));
   test('nick with regex special chars escaped', () => expect(containsMention('hey @a.b', 'a.b')).toBe(true));
   test('email-like foo@alice is not a mention', () => expect(containsMention('foo@alice', 'alice')).toBe(false));
+});
+
+describe('getNickColor', () => {
+  test('returns a hex color string', () => {
+    expect(getNickColor('alice')).toMatch(/^#[0-9a-f]{6}$/i);
+  });
+
+  test('same nick always returns the same color', () => {
+    expect(getNickColor('bob')).toBe(getNickColor('bob'));
+  });
+
+  test('different nicks return different colors', () => {
+    const colors = ['alice', 'bob', 'carol', 'dave', 'eve'].map(getNickColor);
+    expect(new Set(colors).size).toBeGreaterThan(1);
+  });
+
+  test('empty string does not throw', () => {
+    expect(() => getNickColor('')).not.toThrow();
+  });
 });

@@ -1,29 +1,60 @@
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
+*, *::before, *::after { box-sizing: border-box; }
 * {
   margin: 0;
   padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }
 
-html, body, #root {
-  height: 100%;
+html, body, #root { height: 100%; }
+
+:root {
+  --bg-base:          #1a1a2e;
+  --bg-surface:       #16213e;
+  --bg-elevated:      #0f3460;
+  --bg-input:         #1e2a3a;
+  --bg-bubble-own:    #2d3f6b;
+  --bg-bubble-other:  #1e2a3a;
+
+  --text-primary:     #cdd6f4;
+  --text-secondary:   #9399b2;
+  --text-error:       #f38ba8;
+
+  --border:           #313244;
+
+  --accent:           #7c9ef5;
+  --accent-hover:     #a6c1ff;
+
+  --mention-bg:       #3d3012;
+  --mention-color:    #f9e2af;
+
+  --danger-hover:     #e74c3c;
+
+  --radius-sm:        4px;
+  --radius-md:        8px;
+  --radius-bubble:    16px;
 }
 
 body {
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 14px;
   line-height: 1.5;
-  color: #1a1a1a;
-  background: #fff;
+  color: var(--text-primary);
+  background: var(--bg-base);
 }
 
-button {
-  cursor: pointer;
+button,
+input,
+textarea {
+  transition: background 0.15s ease, color 0.15s ease,
+              border-color 0.15s ease, box-shadow 0.15s ease,
+              opacity 0.15s ease;
   font: inherit;
 }
 
-input, textarea {
-  font: inherit;
+button { cursor: pointer; }
+input, textarea { cursor: text; }
+
+button:not(:disabled):active {
+  transform: scale(0.97);
 }

@@ -1,7 +1,8 @@
 .panel {
   width: 180px;
   flex-shrink: 0;
-  border-right: 1px solid #ccc;
+  border-right: 1px solid var(--border);
+  background: var(--bg-surface);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -10,11 +11,11 @@
 .heading {
   margin: 0;
   padding: 0.5rem 0.75rem;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #888;
-  border-bottom: 1px solid #eee;
+  letter-spacing: 0.07em;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
 }
 
 .list {
@@ -29,8 +30,15 @@
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.2rem 0.75rem;
+  padding: 0.3rem 0.75rem;
   min-width: 0;
+  border-radius: var(--radius-sm);
+  cursor: default;
+  transition: background 0.15s ease;
+}
+
+.item:hover {
+  background: var(--bg-elevated);
 }
 
 .nick {
@@ -39,15 +47,18 @@
   white-space: nowrap;
   flex: 1;
   min-width: 0;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .badge {
   flex-shrink: 0;
-  font-size: 0.65rem;
-  color: #fff;
-  background: #555;
-  border-radius: 3px;
-  padding: 0 4px;
-  line-height: 1.6;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 5px;
+  line-height: 1.7;
 }

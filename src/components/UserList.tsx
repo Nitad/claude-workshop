@@ -1,3 +1,4 @@
+import { getNickColor } from '../utils';
 import styles from './UserList.module.css';
 
 interface Props {
@@ -14,7 +15,7 @@ export function UserList({ users, ownNick }: Props) {
       <ul className={styles.list}>
         {sorted.map(nick => (
           <li key={nick} className={styles.item} title={nick}>
-            <span className={styles.nick}>{nick}</span>
+            <span className={styles.nick} style={{ color: getNickColor(nick) }}>{nick}</span>
             {nick === ownNick && <span className={styles.badge}>you</span>}
           </li>
         ))}
