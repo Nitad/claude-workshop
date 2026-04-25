@@ -157,7 +157,7 @@ Outcome: user can type and send messages with live byte counter.
 
 ---
 
-## Step 8 — User list
+## Step 8 — User list ✓
 
 Specialist docs: `UI_UX.md`, `FRONTEND_ARCHITECT.md`
 

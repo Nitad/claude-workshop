@@ -2,6 +2,7 @@ import { useNotIRC } from './useNotIRC';
 import { ConnectionScreen } from './components/ConnectionScreen';
 import { MessageList } from './components/MessageList';
 import { MessageInput } from './components/MessageInput';
+import { UserList } from './components/UserList';
 
 function App() {
   const { state, connect, sendMessage, disconnect } = useNotIRC();
@@ -21,14 +22,16 @@ function App() {
 
   if (phase === 'chat') {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', padding: '0.5rem' }}>
-        <div style={{ marginBottom: '0.5rem', display: 'flex', gap: '0.5rem' }}>
-          <strong>{state.nick}</strong>
-          <button onClick={disconnect}>Disconnect</button>
-          <button onClick={() => sendMessage('hello from ' + state.nick)}>Send test</button>
+      <div style={{ display: 'flex', height: '100vh' }}>
+        <UserList users={state.users} ownNick={state.nick} />
+        <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
+          <div style={{ padding: '0.4rem 0.75rem', borderBottom: '1px solid #ccc', display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+            <strong>{state.nick}</strong>
+            <button onClick={disconnect}>Disconnect</button>
+          </div>
+          <MessageList messages={state.messages} ownNick={state.nick} />
+          <MessageInput onSend={sendMessage} />
         </div>
-        <MessageList messages={state.messages} ownNick={state.nick} />
-        <MessageInput onSend={sendMessage} />
       </div>
     );
   }
