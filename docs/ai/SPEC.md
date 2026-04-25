@@ -104,23 +104,24 @@ interface ChatMessage {
 
 ### Actions (useReducer)
 
+The reducer handles state transitions only — it is a pure function with no side effects. WebSocket sends happen in `useNotIRC` (the hook), not inside the reducer.
+
 ```
-CONNECT_START        → phase: connecting
-WS_OPEN              → send join; phase: joining
-JOIN_OK              → populate users; phase: chat
+CONNECT_START        → phase: connecting (hook: opens WebSocket)
+WS_OPEN              → phase: joining    (hook: sends { type: "join", nick })
+JOIN_OK              → phase: chat, populate users from payload
 JOIN_ERROR           → phase: join_error, set errorReason
 INCOMING_MESSAGE     → append ChatMessage (kind: chat)
 USER_JOINED          → add to users; append system message
 USER_LEFT            → remove from users; append system message
-SEND_MESSAGE         → send over WebSocket (no state change)
 MESSAGE_ERROR        → append system message (error)
 WS_CLOSED            → phase: disconnected
-RECONNECT            → reset to connecting state, keep url/token
+RECONNECT            → phase: connecting, keep url/token, clear messages/users
 ```
 
 ---
 
-## Component tree (proposed)
+## Component tree
 
 ```
 <App>
@@ -133,6 +134,25 @@ RECONNECT            → reset to connecting state, keep url/token
     <MessageInput>
   <DisconnectedBanner>  (phase: disconnected)
 ```
+
+### Component ownership
+
+| Component | Owns | Receives via props |
+|---|---|---|
+| `App` | `state`, `dispatch`, WebSocket hook | — |
+| `ConnectionScreen` | form local state (url/token/nick fields) | `phase`, `errorReason`, `onConnect(url, token, nick)` |
+| `ChatScreen` | nothing | `state.messages`, `state.users`, `state.nick`, `onSend`, `onDisconnect` |
+| `MessageList` | scroll ref | `messages`, `ownNick` |
+| `MessageInput` | input text (local) | `onSend`, `disabled` |
+| `UserList` | nothing | `users`, `ownNick` |
+
+### Architecture decisions
+
+- **State**: single `useReducer` in `<App>` — no Redux, no Zustand, no Context for chat state.
+- **WebSocket**: encapsulated in `src/useNotIRC.ts`; components never touch `WebSocket` directly.
+- **Routing**: none — the active "page" is determined by `state.phase`.
+- **CSS**: plain CSS modules (`*.module.css`) or a single global `app.css`; no Tailwind, no styled-components.
+- **Reducer**: pure function — no side effects inside it. Side effects (opening/closing the socket) live in `useNotIRC`.
 
 ---
 
