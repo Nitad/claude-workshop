@@ -135,7 +135,7 @@ Outcome: messages render correctly for all three kinds.
 
 ---
 
-## Step 7 — Message input
+## Step 7 — Message input ✓
 
 Specialist docs: `UI_UX.md`, `WEBSOCKET_DOMAIN.md`
 

@@ -1,6 +1,7 @@
 import { useNotIRC } from './useNotIRC';
 import { ConnectionScreen } from './components/ConnectionScreen';
 import { MessageList } from './components/MessageList';
+import { MessageInput } from './components/MessageInput';
 
 function App() {
   const { state, connect, sendMessage, disconnect } = useNotIRC();
@@ -27,6 +28,7 @@ function App() {
           <button onClick={() => sendMessage('hello from ' + state.nick)}>Send test</button>
         </div>
         <MessageList messages={state.messages} ownNick={state.nick} />
+        <MessageInput onSend={sendMessage} />
       </div>
     );
   }

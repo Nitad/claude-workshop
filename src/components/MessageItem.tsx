@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { ChatMessage } from '../types';
 import styles from './MessageItem.module.css';
 
@@ -5,7 +6,7 @@ function escapeRegExp(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function renderWithMentions(text: string, ownNick: string): React.ReactNode {
+function renderWithMentions(text: string, ownNick: string): ReactNode {
   const parts = text.split(new RegExp(`(@${escapeRegExp(ownNick)}(?!\\w))`, 'g'));
   if (parts.length === 1) return text;
   return parts.map((part, i) =>
