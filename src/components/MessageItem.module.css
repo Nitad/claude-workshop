@@ -1,0 +1,35 @@
+.system {
+  font-style: italic;
+  color: #888;
+  font-size: 0.875rem;
+  padding: 0.125rem 0;
+}
+
+.chat {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  padding: 0.125rem 0;
+}
+
+.nick {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.own .nick {
+  font-weight: bold;
+}
+
+.text {
+  word-break: break-word;
+  flex: 1;
+  min-width: 0;
+}
+
+.mention {
+  background: #ffe082;
+  border-radius: 2px;
+  padding: 0 2px;
+  font-weight: bold;
+}

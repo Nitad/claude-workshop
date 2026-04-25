@@ -1,5 +1,6 @@
 import { useNotIRC } from './useNotIRC';
 import { ConnectionScreen } from './components/ConnectionScreen';
+import { MessageList } from './components/MessageList';
 
 function App() {
   const { state, connect, sendMessage, disconnect } = useNotIRC();
@@ -19,10 +20,13 @@ function App() {
 
   if (phase === 'chat') {
     return (
-      <div style={{ padding: '1rem' }}>
-        <p>chat screen (coming soon)</p>
-        <button onClick={disconnect}>Disconnect</button>
-        <button onClick={() => sendMessage('hello')}>Send test message</button>
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', padding: '0.5rem' }}>
+        <div style={{ marginBottom: '0.5rem', display: 'flex', gap: '0.5rem' }}>
+          <strong>{state.nick}</strong>
+          <button onClick={disconnect}>Disconnect</button>
+          <button onClick={() => sendMessage('hello from ' + state.nick)}>Send test</button>
+        </div>
+        <MessageList messages={state.messages} ownNick={state.nick} />
       </div>
     );
   }

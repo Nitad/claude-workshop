@@ -116,7 +116,7 @@ Outcome: user can fill in credentials and attempt to connect; App.tsx is wired f
 
 ---
 
-## Step 6 — Message list
+## Step 6 — Message list ✓
 
 Specialist docs: `UI_UX.md`, `FRONTEND_ARCHITECT.md`
 
