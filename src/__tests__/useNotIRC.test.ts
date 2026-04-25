@@ -7,7 +7,7 @@ class MockWebSocket {
   onopen: (() => void) | null = null;
   onmessage: ((e: { data: string }) => void) | null = null;
   onerror: ((e: unknown) => void) | null = null;
-  onclose: (() => void) | null = null;
+  onclose: ((e: { code: number }) => void) | null = null;
 
   send(data: string) { this.sent.push(data); }
   close() {}
@@ -111,12 +111,12 @@ describe('createConnection', () => {
     expect(dispatch).toHaveBeenCalledWith({ type: 'JOIN_OK', users: ['bob'] });
   });
 
-  test('onclose dispatches WS_CLOSED', () => {
+  test('onclose dispatches WS_CLOSED with close code', () => {
     const dispatch = vi.fn();
     const mockWs = new MockWebSocket();
     createConnection(dispatch, 'ws://x', 'tok', 'alice', () => mockWs);
-    mockWs.onclose!();
-    expect(dispatch).toHaveBeenCalledWith({ type: 'WS_CLOSED' });
+    mockWs.onclose!({ code: 1006 });
+    expect(dispatch).toHaveBeenCalledWith({ type: 'WS_CLOSED', code: 1006 });
   });
 
   test('cleanup nulls all handlers and closes socket', () => {
@@ -139,7 +139,7 @@ describe('createConnection', () => {
     conn.cleanup();
     dispatch.mockClear();
     // simulate close event arriving after cleanup
-    mockWs.onclose?.();
+    mockWs.onclose?.({ code: 1006 });
     expect(dispatch).not.toHaveBeenCalled();
   });
 

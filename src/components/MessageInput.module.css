@@ -36,7 +36,7 @@
 .counterAmber { color: #e65100; }
 .counterRed   { color: #c00; font-weight: bold; }
 
-button[type='submit'] {
+.submitBtn {
   padding: 0.4rem 0.9rem;
   font-size: 0.9rem;
   cursor: pointer;
@@ -46,7 +46,7 @@ button[type='submit'] {
   color: #fff;
 }
 
-button[type='submit']:disabled {
+.submitBtn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }

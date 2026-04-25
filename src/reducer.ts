@@ -9,7 +9,7 @@ export type Action =
   | { type: 'USER_JOINED'; nick: string }
   | { type: 'USER_LEFT'; nick: string }
   | { type: 'MESSAGE_ERROR'; reason: string }
-  | { type: 'WS_CLOSED' }
+  | { type: 'WS_CLOSED'; code?: number }
   | { type: 'RECONNECT' };
 
 export const initialState: AppState = {
@@ -70,13 +70,17 @@ export function appReducer(state: AppState, action: Action): AppState {
       };
     }
 
-    case 'MESSAGE_ERROR':
-      return {
-        ...state,
-        messages: [...state.messages, systemMsg(`Message error: ${action.reason}`)],
-      };
+    case 'MESSAGE_ERROR': {
+      const text = action.reason === 'too_long'
+        ? 'Your message is too long (max 1024 bytes). Shorten it and try again.'
+        : 'Message could not be sent. Please try again.';
+      return { ...state, messages: [...state.messages, systemMsg(text)] };
+    }
 
     case 'WS_CLOSED':
+      if (action.code === 4001) {
+        return { ...state, phase: 'join_error', errorReason: 'invalid_token' };
+      }
       return { ...state, phase: 'disconnected' };
 
     case 'RECONNECT':

@@ -50,7 +50,7 @@
   font-size: 0.875rem;
 }
 
-button[type='submit'] {
+.submitBtn {
   padding: 0.6rem 1rem;
   font-size: 1rem;
   cursor: pointer;
@@ -60,7 +60,7 @@ button[type='submit'] {
   color: #fff;
 }
 
-button[type='submit']:disabled {
+.submitBtn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }

@@ -12,6 +12,7 @@ interface Props {
 
 function translateError(reason?: string): string {
   if (reason === 'nick_taken') return 'That nickname is already taken. Please choose another.';
+  if (reason === 'invalid_token') return 'Invalid token. Check the token and try again.';
   if (reason) return 'Connection error. Please try again.';
   return '';
 }
@@ -21,6 +22,17 @@ export function ConnectionScreen({ phase, errorReason, initialUrl, initialToken,
   const [token, setToken] = useState(initialToken || (import.meta.env.VITE_TOKEN as string) || '');
   const [nick, setNick] = useState('');
   const nickRef = useRef<HTMLInputElement>(null);
+  const tokenRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    // On reconnect URL+token are pre-filled — jump straight to nick.
+    // On first load token is empty — focus token.
+    if (initialToken) {
+      nickRef.current?.focus();
+    } else {
+      tokenRef.current?.focus();
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (phase === 'join_error') {
@@ -67,7 +79,7 @@ export function ConnectionScreen({ phase, errorReason, initialUrl, initialToken,
             disabled={isLoading}
             autoComplete="off"
             required
-            autoFocus
+            ref={tokenRef}
           />
         </div>
 
@@ -93,6 +105,7 @@ export function ConnectionScreen({ phase, errorReason, initialUrl, initialToken,
 
         <button
           type="submit"
+          className={styles.submitBtn}
           disabled={isLoading || !url.trim() || !token.trim() || !nick.trim()}
         >
           {isLoading ? 'Connecting…' : 'Connect'}

@@ -6,7 +6,7 @@ interface Props {
 }
 
 export function UserList({ users, ownNick }: Props) {
-  const sorted = [...users, ownNick].sort((a, b) => a.localeCompare(b));
+  const sorted = [...users.filter(u => u !== ownNick), ownNick].sort((a, b) => a.localeCompare(b));
 
   return (
     <aside className={styles.panel} aria-label="Connected users">

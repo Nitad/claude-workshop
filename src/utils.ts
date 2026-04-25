@@ -3,7 +3,7 @@ export function getByteLength(text: string): number {
 }
 
 export function containsMention(text: string, nick: string): boolean {
-  const pattern = new RegExp(`@${escapeRegExp(nick)}(?!\\w)`);
+  const pattern = new RegExp(`(?<!\\w)@${escapeRegExp(nick)}(?!\\w)`);
   return pattern.test(text);
 }
 

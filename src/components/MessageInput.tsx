@@ -55,7 +55,7 @@ export function MessageInput({ onSend, disabled = false }: Props) {
         <span className={`${styles.counter} ${counterClass}`} aria-live="polite">
           {byteCount} / {MAX_BYTES}
         </span>
-        <button type="submit" disabled={disabled || isEmpty || isOverLimit}>
+        <button type="submit" className={styles.submitBtn} disabled={disabled || isEmpty || isOverLimit}>
           Send
         </button>
       </div>

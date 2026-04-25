@@ -85,11 +85,17 @@ describe('appReducer', () => {
     expect(next.users).toEqual(chatState.users);
   });
 
-  test('MESSAGE_ERROR appends system message without changing phase', () => {
+  test('MESSAGE_ERROR too_long shows user-friendly message', () => {
     const next = appReducer(chatState, { type: 'MESSAGE_ERROR', reason: 'too_long' });
     expect(next.phase).toBe('chat');
     expect(next.messages).toHaveLength(1);
     expect(next.messages[0].kind).toBe('system');
+    expect(next.messages[0].text).toBe('Your message is too long (max 1024 bytes). Shorten it and try again.');
+  });
+
+  test('MESSAGE_ERROR unknown reason shows generic message', () => {
+    const next = appReducer(chatState, { type: 'MESSAGE_ERROR', reason: 'other' });
+    expect(next.messages[0].text).toBe('Message could not be sent. Please try again.');
   });
 
   test('WS_CLOSED from chat transitions to disconnected', () => {
@@ -101,6 +107,13 @@ describe('appReducer', () => {
     const joining: AppState = { ...initialState, phase: 'joining' };
     const next = appReducer(joining, { type: 'WS_CLOSED' });
     expect(next.phase).toBe('disconnected');
+  });
+
+  test('WS_CLOSED with code 4001 transitions to join_error with invalid_token', () => {
+    const connecting: AppState = { ...initialState, phase: 'connecting' };
+    const next = appReducer(connecting, { type: 'WS_CLOSED', code: 4001 });
+    expect(next.phase).toBe('join_error');
+    expect(next.errorReason).toBe('invalid_token');
   });
 
   test('RECONNECT from disconnected preserves url/token and clears messages/users', () => {

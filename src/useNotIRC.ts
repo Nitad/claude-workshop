@@ -48,7 +48,7 @@ interface WsConnection {
   onopen: (() => void) | null;
   onmessage: ((e: { data: string }) => void) | null;
   onerror: ((e: unknown) => void) | null;
-  onclose: (() => void) | null;
+  onclose: ((e: { code: number }) => void) | null;
 }
 
 export type WsFactory = (url: string) => WsConnection;
@@ -73,7 +73,7 @@ export function createConnection(
 
   ws.onerror = (e) => console.error('WS error', e);
 
-  ws.onclose = () => dispatch({ type: 'WS_CLOSED' });
+  ws.onclose = (e) => dispatch({ type: 'WS_CLOSED', code: e.code });
 
   return {
     send(text: string) {
@@ -106,7 +106,11 @@ export function useNotIRC() {
   }
 
   function sendMessage(text: string) {
-    connRef.current?.send(text);
+    if (connRef.current) {
+      connRef.current.send(text);
+    } else if (import.meta.env.DEV) {
+      dispatch({ type: 'INCOMING_MESSAGE', nick: state.nick, text });
+    }
   }
 
   function disconnect() {

@@ -16,4 +16,5 @@ describe('containsMention', () => {
   test('partial match not a mention', () => expect(containsMention('@alicex', 'alice')).toBe(false));
   test('mention at end of string', () => expect(containsMention('hi @alice', 'alice')).toBe(true));
   test('nick with regex special chars escaped', () => expect(containsMention('hey @a.b', 'a.b')).toBe(true));
+  test('email-like foo@alice is not a mention', () => expect(containsMention('foo@alice', 'alice')).toBe(false));
 });

@@ -7,7 +7,7 @@ function escapeRegExp(s: string) {
 }
 
 function renderWithMentions(text: string, ownNick: string): ReactNode {
-  const parts = text.split(new RegExp(`(@${escapeRegExp(ownNick)}(?!\\w))`, 'g'));
+  const parts = text.split(new RegExp(`((?<!\\w)@${escapeRegExp(ownNick)}(?!\\w))`, 'g'));
   if (parts.length === 1) return text;
   return parts.map((part, i) =>
     i % 2 === 1 ? <mark key={i} className={styles.mention}>{part}</mark> : part
