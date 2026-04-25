@@ -90,7 +90,7 @@ Outcome: WebSocket lifecycle wired to the reducer.
 
 ---
 
-## Step 5 — Connection screen + App wire-up
+## Step 5 — Connection screen + App wire-up ✓
 
 Specialist docs: `UI_UX.md`, `FRONTEND_ARCHITECT.md`
 
