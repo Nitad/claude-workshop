@@ -28,7 +28,7 @@ export function ChatScreen({ state, onSend, onDisconnect }: Props) {
         <UserList users={state.users} ownNick={state.nick} />
         <div className={styles.main}>
           <MessageList messages={state.messages} ownNick={state.nick} />
-          <MessageInput onSend={onSend} />
+          <MessageInput onSend={onSend} disabled={state.phase !== 'chat'} />
         </div>
       </div>
     </div>

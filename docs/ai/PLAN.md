@@ -192,7 +192,7 @@ Outcome: full chat screen assembled and usable.
 
 ---
 
-## Step 10 — Disconnect banner / reconnect
+## Step 10 — Disconnect banner / reconnect ✓
 
 Specialist docs: `WEBSOCKET_DOMAIN.md`, `UI_UX.md`
 

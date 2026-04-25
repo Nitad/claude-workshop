@@ -114,5 +114,9 @@ export function useNotIRC() {
     dispatch({ type: 'WS_CLOSED' });
   }
 
-  return { state, connect, sendMessage, disconnect };
+  function reconnect() {
+    dispatch({ type: 'RECONNECT' });
+  }
+
+  return { state, connect, sendMessage, disconnect, reconnect };
 }

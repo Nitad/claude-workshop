@@ -1,9 +1,10 @@
 import { useNotIRC } from './useNotIRC';
 import { ConnectionScreen } from './components/ConnectionScreen';
 import { ChatScreen } from './components/ChatScreen';
+import { DisconnectedBanner } from './components/DisconnectedBanner';
 
 function App() {
-  const { state, connect, sendMessage, disconnect } = useNotIRC();
+  const { state, connect, sendMessage, disconnect, reconnect } = useNotIRC();
   const { phase } = state;
 
   if (phase === 'connecting' || phase === 'joining' || phase === 'join_error') {
@@ -22,8 +23,13 @@ function App() {
     return <ChatScreen state={state} onSend={sendMessage} onDisconnect={disconnect} />;
   }
 
-  // phase === 'disconnected'
-  return <div style={{ padding: '1rem' }}>disconnected</div>;
+  // phase === 'disconnected' — show chat history with overlay
+  return (
+    <>
+      <ChatScreen state={state} onSend={sendMessage} onDisconnect={disconnect} />
+      <DisconnectedBanner onReconnect={reconnect} />
+    </>
+  );
 }
 
 export default App;
